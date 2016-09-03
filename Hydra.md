@@ -11,3 +11,11 @@ hping
 3  Hydra ping ---- ------------------ 3 use  (1) sec
 4  Hydra ping ---- ------------------ 4 use  (1) sec
 ```
+
+产生事件
+
+``` php
+Hydra::trigger($topic, $data, $tag=null,$delay=0,$ttl=60);
+例如：
+Hydra::trigger("echo","pylon is good") ;
+```
