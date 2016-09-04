@@ -19,3 +19,35 @@ Hydra::trigger($topic, $data, $tag=null,$delay=0,$ttl=60);
 例如：
 Hydra::trigger("echo","pylon is good") ;
 ```
+
+订阅
+```php
+$consumer = new HydraSvc();
+$consumer->subscribe("echo","demo",new ConsumeDemo);
+```
+
+```php
+class ConsumeDemo implements HydraConsume
+{
+    public function consume(HydraDTO $dto)
+    {
+        echo "-----------------\n" ;
+        echo $dto->name  ;
+        echo " " ;
+        echo $dto->data ;
+        echo "\n" ;
+        return true ;
+
+    }
+    public function needStop($job)
+    {
+        if(!$job) return true ;
+        return false ;
+    }
+}
+```
+
+取消订阅
+``` php
+$consumer->unsubscribe("echo","demo");
+```
