@@ -1,3 +1,3 @@
 Welcome to the xcc_sdks wiki!
 
-[Hydra](hydra)
+[Hydra 异常事件总线](hydra)
